@@ -1,7 +1,58 @@
-# Tauri + React
+# CopyShare - 极致轻量的原生 Windows 云剪贴板
 
-This template should help get you started developing with Tauri and React in Vite.
+CopyShare 是一款为 Windows 设计的、极致轻量且高性能的剪贴板历史记录与跨设备同步工具。它放弃了繁重的现代 Web 技术栈，回归原生的 Win32 API 与 GDI 渲染，旨在提供丝滑的操作体验与极低的资源占用。
 
-## Recommended IDE Setup
+## 🌟 核心特性
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- **🚀 极致性能**：
+  - 基于 **Win32 原生开发**，无 Electron/Webview 负担。
+  - 使用 **SQLite** 数据库作为后台，支持海量条目存储与实时检索。
+  - **GDI 硬件加速渲染**：自定义双缓冲绘图，彻底杜绝闪烁，支持高 DPI 缩放。
+
+- **🌐 局域网云同步**：
+  - **零配置 (Zero-Config)**：基于 UDP 广播协议，同一局域网内的设备自动互联。
+  - **双向实时同步**：一台电脑复制，其他设备秒级接收。
+  - **智能图标解析**：同步条目会自动在本地寻找并显示对应应用程序的图标。
+
+- **📦 绿色与便携 (Portable)**：
+  - 纯绿色软件，无需安装。
+  - 配置文件 (`config.json`) 与数据库 (`history.db`) 均存储在程序目录下，真正的一键迁移。
+
+- **🎨 现代 UI 体验**：
+  - **圆角卡片布局**：精致的 UI 设计，内容绝对垂直居中。
+  - **实时搜索**：毫秒级的关键词模糊匹配。
+  - **记忆化功能**：自动保存并恢复窗口位置、大小、字号及置顶状态。
+
+- **⌨️ 快捷交互**：
+  - 支持 `Ctrl + A` 全选、`Ctrl + +/-` 实时缩放字号。
+  - 点击条目即可快速复制回剪贴板。
+
+## 🛠️ 技术栈
+
+- **语言**：Rust
+- **UI 库**：Win32 API (windows-sys)
+- **渲染**：GDI (Graphics Device Interface)
+- **数据库**：SQLite (rusqlite)
+- **网络**：UDP Broadcast
+- **序列化**：Serde / Serde_json
+
+## 🚀 快速开始
+
+1. **编译运行**：
+   ```bash
+   cargo run --release
+   ```
+2. **快捷键**：
+   - `Ctrl + =`：放大字体
+   - `Ctrl + -`：缩小字体
+   - `搜索框`：输入内容实时筛选
+   - `数量框`：输入数字调整显示的条数上限
+
+## 🔒 隐私与安全
+
+- 所有数据均本地化存储，不上传至任何云端服务器。
+- 局域网同步仅在本地网络内通过广播进行，不经过公网。
+
+---
+
+**CopyShare** - 让你在多台 Windows 设备间流畅传递灵感。
